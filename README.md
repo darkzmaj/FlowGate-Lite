@@ -39,9 +39,9 @@ Once a day FlowGate Lite tells kori.my that one more server runs it: an anonymou
 - **Documentation:** https://kori.my/docs/flowgate-lite/
 - **Download:** [GitHub](https://github.com/darkzmaj/FlowGate-Lite/releases/latest), [Modrinth](https://modrinth.com/plugin/flowgate-lite), [SpigotMC](https://www.spigotmc.org/resources/132152/)
 - **Source code:** https://github.com/darkzmaj/FlowGate-Lite
-- **Support:** [Discord](https://darkzmaj.eu/discord) and https://kori.my
+- **Support:** [Discord](https://darkzmaj.com/discord) and https://kori.my
 
-[![Join our Discord: darkzmaj.eu/discord](https://kori.my/assets/img/brand/discord-banner.png)](https://darkzmaj.eu/discord)
+[![Join our Discord: darkzmaj.com/discord](https://kori.my/assets/img/brand/discord-banner.png)](https://darkzmaj.com/discord)
 
 Free and open source under the MIT licence. Made by DarkZmaj for KORI Network.
 

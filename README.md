@@ -1,49 +1,76 @@
-# FlowGate Lite
+<p align="center"><img src=".github/description/banner.png" alt="FlowGate Lite: Sends every player to the best hub on your BungeeCord or Velocity proxy, and keeps them waiting in limbo instead of kicking them when no hub is free."></p>
 
-**Sends every player to the best hub on your BungeeCord or Velocity proxy, and keeps them waiting in limbo instead of kicking them when no hub is free.**
+<p align="center">
+  <a href="https://modrinth.com/plugin/flowgate-lite"><img src="https://img.shields.io/modrinth/dt/flowgate-lite?logo=modrinth&label=Modrinth&color=00AF5C" alt=""></a>
+  <a href="https://www.spigotmc.org/resources/132152/"><img src="https://img.shields.io/spiget/downloads/132152?logo=spigotmc&label=SpigotMC&color=ED8106" alt=""></a>
+  <a href="https://github.com/darkzmaj/FlowGate-Lite/releases/latest"><img src="https://img.shields.io/github/v/release/darkzmaj/FlowGate-Lite?logo=github&label=Release&color=24292f" alt=""></a>
+  <a href="https://darkzmaj.com/discord"><img src="https://img.shields.io/badge/Discord-darkzmaj.com%2Fdiscord-5865F2?logo=discord&logoColor=white" alt=""></a>
+  <a href="https://github.com/darkzmaj/FlowGate-Lite/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt=""></a>
+</p>
+
+<h3 align="center">Sends every player to the best hub on your BungeeCord or Velocity proxy, and keeps them waiting in limbo instead of kicking them when no hub is free.</h3>
 
 FlowGate Lite checks your hubs all the time and sends each new player to the least busy healthy one. When every hub is down or full, players wait on a limbo server and are moved to a hub by themselves as soon as one is free. It runs only on the proxy, and the same jar works on BungeeCord, Waterfall and Velocity.
 
-## Features
+![Features](.github/description/h-features.png)
 
-- **Health checks.** Pings every hub in the background and skips a hub that stops answering until it is back.
-- **Least busy hub.** New players go to the healthy hub with the fewest players, with optional weights and a player cap.
-- **Limbo.** When no hub is free, players wait on a fallback server with a "Waiting" title and leave by themselves when a hub is ready.
-- **Kick fallback.** A player kicked from a backend goes to another hub or to limbo instead of being disconnected.
-- **Hub and server commands.** `/hub`, `/lobby` and your own commands such as `/survival`.
-- **Backend requests.** Checks `Connect` requests from game servers, for example from FlowGate Bridge, against your allow list.
-- **MOTD.** Server list text and hover lines with `&` codes and hex colours.
-- **Status.** `/flowgate status` shows every server's health and routing counters.
+- 💓 **Health checks.** Pings every hub in the background and skips a hub that stops answering until it is back.
+- ⚖️ **Least busy hub.** New players go to the healthy hub with the fewest players, with optional weights and a player cap.
+- ⏳ **Limbo.** When no hub is free, players wait on a fallback server with a "Waiting" title and leave by themselves when a hub is ready.
+- 🪂 **Kick fallback.** A player kicked from a backend goes to another hub or to limbo instead of being disconnected.
+- ⌨️ **Hub and server commands.** `/hub`, `/lobby` and your own commands such as `/survival`.
+- 🔐 **Backend requests.** Checks `Connect` requests from game servers, for example from FlowGate Bridge, against your allow list.
+- 🎨 **MOTD.** Server list text and hover lines with `&` codes and hex colours.
+- 📊 **Status.** `/flowgate status` shows every server's health and routing counters.
 
-## Supported platforms
+![How it works](.github/description/how.gif)
 
-- **Velocity:** 3.4 and newer, including 4.x (tested on 3.4.0, 3.5.1, 4.3.1 and 4.3.2).
-- **BungeeCord and Waterfall:** current builds (tested on BungeeCord 2111 and Waterfall 615).
-- **Java:** 17 or newer. Velocity 4 needs Java 25.
-- **On Velocity:** restricted-server checks are BungeeCord-only, and backend `Connect` checks need `bungee-plugin-message-channel = false` in `velocity.toml`.
+![Supported platforms](.github/description/h-platforms.png)
 
-## Installation
+| Platform | Versions |
+| --- | --- |
+| **Velocity** | 3.4 and newer, including 4.x (tested on 3.4.0, 3.5.1, 4.3.1 and 4.3.2) |
+| **BungeeCord and Waterfall** | Current builds (tested on BungeeCord 2111 and Waterfall 615) |
+| **Java** | 17 or newer. Velocity 4 needs Java 25 |
+
+**On Velocity:** restricted-server checks are BungeeCord-only, and backend `Connect` checks need `bungee-plugin-message-channel = false` in `velocity.toml`.
+
+![Installation](.github/description/h-install.png)
 
 1. Download `FlowGate-Lite-1.0.8.jar` from one of the links below.
 2. Put it in the proxy's `plugins` folder and restart the proxy.
 3. Put your hub and limbo server names in `config.yml`, then run `/flowgate reload`.
 
-Full setup: [Install guide](https://kori.my/docs/flowgate-lite/install/).
+➡️ Full setup: **[Install guide](https://darkzmaj.com/docs/flowgate-lite/install/)**
 
-## Privacy
+![Commands](.github/description/h-commands.png)
 
-Once a day FlowGate Lite tells kori.my that one more server runs it: an anonymous ID, the plugin version, the platform and that it is a proxy. No IP addresses, server names or player data. Turn it off with `metrics.enabled: false` in `config.yml`. Details: [Privacy Policy](https://kori.my/privacy/).
+| Command | What it does |
+| --- | --- |
+| `/hub` | Sends you to the best hub other than the one you are on, or to limbo if none is up. |
+| `/<name>` | Your own commands from `slash-servers`, such as `/survival`. |
+| `/flowgate status` | Health of each server, routing counters, sessions and players in limbo. |
+| `/flowgate reload` | Checks and applies the config and restarts health checks. |
 
-## Links
+🔒 `flowgate.command.reload` gives both admin commands, `flowgate.command.status` only status. Hub and server commands need no permission. All commands and permissions: [Commands](https://darkzmaj.com/docs/flowgate-lite/commands/).
 
-- **Documentation:** https://kori.my/docs/flowgate-lite/
-- **Download:** [GitHub](https://github.com/darkzmaj/FlowGate-Lite/releases/latest), [Modrinth](https://modrinth.com/plugin/flowgate-lite), [SpigotMC](https://www.spigotmc.org/resources/132152/)
-- **Source code:** https://github.com/darkzmaj/FlowGate-Lite
-- **Support:** [Discord](https://darkzmaj.com/discord) and https://kori.my
+![Privacy](.github/description/h-privacy.png)
 
-[![Join our Discord: darkzmaj.com/discord](https://kori.my/assets/img/brand/discord-banner.png)](https://darkzmaj.com/discord)
+Once a day FlowGate Lite sends an anonymous usage count: an anonymous ID, the plugin version, the platform and that it is a proxy. No IP addresses, server names or player data. Turn it off with `metrics.enabled: false` in `config.yml`. Details: [Privacy Policy](https://darkzmaj.com/privacy/).
 
-Free and open source under the MIT licence. Made by DarkZmaj for KORI Network.
+![Links](.github/description/h-links.png)
+
+| | |
+| --- | --- |
+| 📖 **Documentation** | [darkzmaj.com/docs/flowgate-lite/](https://darkzmaj.com/docs/flowgate-lite/) |
+| ⬇️ **Download** | [GitHub](https://github.com/darkzmaj/FlowGate-Lite/releases/latest) · [Modrinth](https://modrinth.com/plugin/flowgate-lite) · [SpigotMC](https://www.spigotmc.org/resources/132152/) |
+| 💬 **Discord** | [darkzmaj.com/discord](https://darkzmaj.com/discord) |
+| 🐛 **Issues** | [github.com/darkzmaj/FlowGate-Lite/issues](https://github.com/darkzmaj/FlowGate-Lite/issues) |
+| 💻 **Source code** | [github.com/darkzmaj/FlowGate-Lite](https://github.com/darkzmaj/FlowGate-Lite) |
+
+[![Need help, found a bug or have an idea? Join our Discord: darkzmaj.com/discord](.github/description/discord.png)](https://darkzmaj.com/discord)
+
+<p align="center">Free and open source under the MIT licence. Made by DarkZmaj.</p>
 
 ## For developers
 

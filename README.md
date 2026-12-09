@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/description/banner.png" alt="FlowGate Lite: Sends every player to the best hub on your BungeeCord or Velocity proxy, and keeps them waiting in limbo instead of kicking them when no hub is free."></p>
+<p align="center"><img src=".github/description/banner-v2.png" alt="FlowGate Lite: Sends every player to the best hub on your BungeeCord or Velocity proxy, and keeps them waiting in limbo instead of kicking them when no hub is free."></p>
 
 <p align="center">
   <a href="https://modrinth.com/plugin/flowgate-lite"><img src="https://img.shields.io/modrinth/dt/flowgate-lite?logo=modrinth&label=Modrinth&color=00AF5C" alt=""></a>
@@ -12,7 +12,7 @@
 
 FlowGate Lite checks your hubs all the time and sends each new player to the least busy healthy one. When every hub is down or full, players wait on a limbo server and are moved to a hub by themselves as soon as one is free. It runs only on the proxy, and the same jar works on BungeeCord, Waterfall and Velocity.
 
-![Features](.github/description/h-features.png)
+![Features](.github/description/h-features-v2.png)
 
 - 💓 **Health checks.** Pings every hub in the background and skips a hub that stops answering until it is back.
 - ⚖️ **Least busy hub.** New players go to the healthy hub with the fewest players, with optional weights and a player cap.
@@ -25,7 +25,7 @@ FlowGate Lite checks your hubs all the time and sends each new player to the lea
 
 ![How it works](.github/description/how.gif)
 
-![Supported platforms](.github/description/h-platforms.png)
+![Supported platforms](.github/description/h-platforms-v2.png)
 
 | Platform | Versions |
 | --- | --- |
@@ -35,7 +35,7 @@ FlowGate Lite checks your hubs all the time and sends each new player to the lea
 
 **On Velocity:** restricted-server checks are BungeeCord-only, and backend `Connect` checks need `bungee-plugin-message-channel = false` in `velocity.toml`.
 
-![Installation](.github/description/h-install.png)
+![Installation](.github/description/h-install-v2.png)
 
 1. Download `FlowGate-Lite-1.0.8.jar` from one of the links below.
 2. Put it in the proxy's `plugins` folder and restart the proxy.
@@ -43,7 +43,7 @@ FlowGate Lite checks your hubs all the time and sends each new player to the lea
 
 ➡️ Full setup: **[Install guide](https://darkzmaj.com/docs/flowgate-lite/install/)**
 
-![Commands](.github/description/h-commands.png)
+![Commands](.github/description/h-commands-v2.png)
 
 | Command | What it does |
 | --- | --- |
@@ -54,11 +54,11 @@ FlowGate Lite checks your hubs all the time and sends each new player to the lea
 
 🔒 `flowgate.command.reload` gives both admin commands, `flowgate.command.status` only status. Hub and server commands need no permission. All commands and permissions: [Commands](https://darkzmaj.com/docs/flowgate-lite/commands/).
 
-![Privacy](.github/description/h-privacy.png)
+![Privacy](.github/description/h-privacy-v2.png)
 
 Once a day FlowGate Lite sends an anonymous usage count: an anonymous ID, the plugin version, the platform and that it is a proxy. No IP addresses, server names or player data. Turn it off with `metrics.enabled: false` in `config.yml`. Details: [Privacy Policy](https://darkzmaj.com/privacy/).
 
-![Links](.github/description/h-links.png)
+![Links](.github/description/h-links-v2.png)
 
 | | |
 | --- | --- |
@@ -68,7 +68,7 @@ Once a day FlowGate Lite sends an anonymous usage count: an anonymous ID, the pl
 | 🐛 **Issues** | [github.com/darkzmaj/FlowGate-Lite/issues](https://github.com/darkzmaj/FlowGate-Lite/issues) |
 | 💻 **Source code** | [github.com/darkzmaj/FlowGate-Lite](https://github.com/darkzmaj/FlowGate-Lite) |
 
-[![Need help, found a bug or have an idea? Join our Discord: darkzmaj.com/discord](.github/description/discord.png)](https://darkzmaj.com/discord)
+[![Need help, found a bug or have an idea? Join our Discord: darkzmaj.com/discord](.github/description/discord-v2.png)](https://darkzmaj.com/discord)
 
 <p align="center">Free and open source under the MIT licence. Made by DarkZmaj.</p>
 

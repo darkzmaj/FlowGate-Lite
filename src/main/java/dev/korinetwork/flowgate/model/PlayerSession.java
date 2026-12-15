@@ -9,7 +9,10 @@ public final class PlayerSession {
 
     private final UUID playerId;
     private final String playerName;
-    private final java.util.Set<String> failedServers = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    // A backend that accepts a player and kicks them straight away must not reset this, or two such hubs loop forever.
+    static final long FAILURE_MEMORY_MS = 30_000L;
+    private final java.util.Set<String> failedServers = new java.util.HashSet<>();
+    private long lastFailureAt;
 
     private final AtomicReference<ConnectionState> state = new AtomicReference<>(ConnectionState.IDLE);
     private final AtomicInteger retryCount = new AtomicInteger(0);
@@ -24,10 +27,17 @@ public final class PlayerSession {
         this.playerName = playerName;
     }
 
+    /** False when the same backend rejected this player again within {@link #FAILURE_MEMORY_MS}: stop falling back. */
     public boolean recordFailedServer(String name) {
-        return name == null || failedServers.add(name.toLowerCase(java.util.Locale.ROOT));
+        return recordFailedServer(name, System.currentTimeMillis());
     }
-    public void clearFailedServers() { failedServers.clear(); }
+
+    synchronized boolean recordFailedServer(String name, long now) {
+        if (name == null) return true;
+        if (now - lastFailureAt > FAILURE_MEMORY_MS) failedServers.clear();
+        lastFailureAt = now;
+        return failedServers.add(name.toLowerCase(java.util.Locale.ROOT));
+    }
 
     // State transitions
 

@@ -67,13 +67,22 @@ class RoutingRegressionTest {
         } finally { Locale.setDefault(before); }
     }
 
-    @Test void repeatedBackendRejectionsAreBoundedUntilSuccessfulConnection() {
+    @Test void repeatedBackendRejectionsAreBoundedEvenWhenEachSwitchSucceeds() {
+        PlayerSessionService sessions = new PlayerSessionService(mock(PluginConfig.class));
+        UUID id = UUID.randomUUID();
+        assertTrue(sessions.getOrCreate(id, "tester").recordFailedServer("hub1"));
+        sessions.markConnected(id, "hub2");   // hub2 accepts, then kicks
+        assertTrue(sessions.getOrCreate(id, "tester").recordFailedServer("hub2"));
+        sessions.markConnected(id, "hub1");   // hub1 accepts again, then kicks: the ping-pong must stop here
+        assertFalse(sessions.getOrCreate(id, "tester").recordFailedServer("HUB1"));
+    }
+    @Test void backendRejectionsAreForgottenAfterAStableStay() throws Exception {
         dev.korinetwork.flowgate.model.PlayerSession session = new dev.korinetwork.flowgate.model.PlayerSession(UUID.randomUUID(), "tester");
-        assertTrue(session.recordFailedServer("Hub"));
-        assertTrue(session.recordFailedServer("limbo"));
-        assertFalse(session.recordFailedServer("HUB"));
-        session.clearFailedServers();
-        assertTrue(session.recordFailedServer("hub"));
+        java.lang.reflect.Method record = session.getClass().getDeclaredMethod("recordFailedServer", String.class, long.class);
+        record.setAccessible(true);
+        assertTrue((Boolean) record.invoke(session, "hub", 1_000L));
+        assertFalse((Boolean) record.invoke(session, "hub", 20_000L));
+        assertTrue((Boolean) record.invoke(session, "hub", 60_000L));
     }
     @Test void concurrentPluginMessagesCannotExceedThePerPlayerWindow() throws Exception {
         PluginMessageListener listener = new PluginMessageListener(mock(FlowGate.class));

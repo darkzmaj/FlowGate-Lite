@@ -29,15 +29,15 @@ FlowGate Lite checks your hubs all the time and sends each new player to the lea
 
 | Platform | Versions |
 | --- | --- |
-| **Velocity** | 3.4 and newer, including 4.x (tested on 3.4.0, 3.5.1, 4.3.1 and 4.3.2) |
-| **BungeeCord and Waterfall** | Current builds (tested on BungeeCord 2111 and Waterfall 615) |
+| **Velocity** | 3.4 and newer, including 4.x (tested on 3.4.0, 3.5.1, 4.3.1, 4.3.2 and 4.4.0). Minecraft 26.4 players need Velocity 4.4.0 |
+| **BungeeCord and Waterfall** | Current builds (tested on BungeeCord 2111, Waterfall 615 and the BungeeCord build with Minecraft 26.4 support). Waterfall has no build for 26.4 |
 | **Java** | 17 or newer. Velocity 4 needs Java 25 |
 
 **On Velocity:** restricted-server checks are BungeeCord-only, and backend `Connect` checks need `bungee-plugin-message-channel = false` in `velocity.toml`.
 
 ![Installation](.github/description/h-install-v2.png)
 
-1. Download `FlowGate-Lite-1.0.8.jar` from one of the links below.
+1. Download `FlowGate-Lite-1.0.9.jar` from one of the links below.
 2. Put it in the proxy's `plugins` folder and restart the proxy.
 3. Put your hub and limbo server names in `config.yml`, then run `/flowgate reload`.
 
@@ -78,4 +78,4 @@ Build with JDK 25 (needed to read the Velocity 4 API; Gradle finds an installed 
 
 The **Publish release JAR** workflow runs for new `vMAJOR.MINOR.PATCH` tags. To attach assets to an existing release, run it manually from `main` with the exact version tag (for example `v1.0.7`). It checks out the resolved tag commit, uses Java 25, runs `clean build` and existing tests, validates plugin metadata and bytecode, and preserves the JAR as an Actions artifact before publishing. The build has read-only repository access; only the separate publishing job has `contents: write`. Existing assets are compared and never overwritten. The audited release tag and original JAR checksum are pinned for v1.0.7; a mismatch stops publication.
 
-Repository Actions must be enabled and permit the workflow's `GITHUB_TOKEN` to request `contents: write` (organization policy must permit it). No personal access token is required. No tag or release needs to be deleted or recreated. See the release notes ([1.0.8](docs/releases/v1.0.8.md), [1.0.7](docs/releases/v1.0.7.md)) for verified platforms and limitations.
+Repository Actions must be enabled and permit the workflow's `GITHUB_TOKEN` to request `contents: write` (organization policy must permit it). No personal access token is required. No tag or release needs to be deleted or recreated. See the release notes ([1.0.9](docs/releases/v1.0.9.md), [1.0.8](docs/releases/v1.0.8.md), [1.0.7](docs/releases/v1.0.7.md)) for verified platforms and limitations.

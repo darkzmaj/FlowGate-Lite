@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'dev.korinetwork'
-version = '1.0.8'
+version = '1.0.9'
 
 // Velocity 4 API classes are Java 25 bytecode, so compile with JDK 25 while still
 // emitting Java 17 bytecode for BungeeCord/Waterfall and Velocity 3 proxies.
@@ -32,10 +32,10 @@ repositories {
 // Platform APIs (and the SnakeYAML both proxies ship) are provided at runtime; nothing is shaded.
 dependencies {
     compileOnly 'net.md-5:bungeecord-api:1.21-R0.4'
-    compileOnly 'com.velocitypowered:velocity-api:4.3.1'
+    compileOnly 'com.velocitypowered:velocity-api:4.4.0'
 
     testImplementation 'net.md-5:bungeecord-api:1.21-R0.4'
-    testImplementation 'com.velocitypowered:velocity-api:4.3.1'
+    testImplementation 'com.velocitypowered:velocity-api:4.4.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
     testImplementation 'org.mockito:mockito-core:5.24.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
